@@ -25,6 +25,7 @@ from fastapi.responses import JSONResponse
 from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.api.routes import webhook
+from app.api.routes import dashboard, strategies
 from app.config.settings import get_settings
 from app.database.connection import close_db, create_tables
 from app.execution.engine import ExecutionEngine
@@ -104,6 +105,8 @@ def create_app() -> FastAPI:
 
     # ── Routers ───────────────────────────────────────────────────────────
     app.include_router(webhook.router, prefix="/api/v1")
+    app.include_router(dashboard.router, prefix="/api/v1")
+    app.include_router(strategies.router, prefix="/api/v1")
 
     # ── Global error handler ──────────────────────────────────────────────
     @app.exception_handler(Exception)

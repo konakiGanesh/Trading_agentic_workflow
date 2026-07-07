@@ -16,7 +16,12 @@ import pandas as pd
 
 from app.config.settings import get_settings
 from app.strategies.base import BaseStrategy, SignalAction, StrategyConfig, StrategySignal
+from app.strategies.bollinger import BollingerStrategy
 from app.strategies.ema_cross import EMACrossStrategy
+from app.strategies.orb import ORBStrategy
+from app.strategies.rsi import RSIStrategy
+from app.strategies.supertrend import SupertrendStrategy
+from app.strategies.vwap import VWAPStrategy
 from app.utils.logger import get_logger
 from app.utils.redis_client import enqueue_order, publish_signal
 
@@ -27,7 +32,11 @@ settings = get_settings()
 # Register new strategies here. Key = strategy name used in webhook payloads.
 STRATEGY_CATALOGUE: dict[str, type[BaseStrategy]] = {
     "EMA_CROSS": EMACrossStrategy,
-    # Add: "SUPERTREND": SupertrendStrategy, etc.
+    "SUPERTREND": SupertrendStrategy,
+    "VWAP": VWAPStrategy,
+    "RSI": RSIStrategy,
+    "ORB": ORBStrategy,
+    "BOLLINGER": BollingerStrategy,
 }
 
 
