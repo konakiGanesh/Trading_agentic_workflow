@@ -1,0 +1,59 @@
+# ==============================================================================
+# AI Trading Agent — Python Dependencies
+# ==============================================================================
+# Pin major versions; update via `pip-compile` after validation.
+
+# ── Web Framework ──────────────────────────────────────────────────────────────
+fastapi>=0.111.0,<0.112
+uvicorn[standard]>=0.30.0,<0.31
+pydantic>=2.7.0,<3.0
+pydantic-settings>=2.3.0,<3.0
+httpx>=0.27.0,<0.28
+
+# ── Database ───────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.30,<3.0
+asyncpg>=0.29.0,<0.30
+alembic>=1.13.0,<2.0
+
+# ── Redis ──────────────────────────────────────────────────────────────────────
+redis>=5.0.4,<6.0
+
+# ── Broker ─────────────────────────────────────────────────────────────────────
+dhanhq>=2.0.0             # Official Dhan SDK
+websockets>=12.0,<13.0
+tenacity>=8.3.0,<9.0      # Retry logic
+
+# ── Data & Indicators ──────────────────────────────────────────────────────────
+pandas>=2.2.0,<3.0
+numpy>=1.26.0,<2.0
+# TA-Lib requires system library: install via conda or pre-built wheel
+# ta-lib>=0.4.28
+ta>=0.11.0                # Pure-Python TA as fallback
+
+# ── Backtesting ────────────────────────────────────────────────────────────────
+vectorbt>=0.26.0
+# backtrader>=1.9.78       # Optional: add when backtesting engine is built
+
+# ── Visualisation ──────────────────────────────────────────────────────────────
+plotly>=5.22.0,<6.0
+
+# ── AI / ML ────────────────────────────────────────────────────────────────────
+scikit-learn>=1.5.0,<2.0
+xgboost>=2.0.0,<3.0
+lightgbm>=4.3.0,<5.0
+# torch>=2.3.0              # Add when deep learning module is implemented
+# onnxruntime>=1.18.0       # Add with ONNX export
+
+# ── Logging & Observability ────────────────────────────────────────────────────
+structlog>=24.2.0,<25.0
+prometheus-fastapi-instrumentator>=7.0.0,<8.0
+
+# ── Testing ────────────────────────────────────────────────────────────────────
+pytest>=8.2.0,<9.0
+pytest-asyncio>=0.23.0,<0.24
+pytest-cov>=5.0.0,<6.0
+httpx>=0.27.0               # for TestClient async
+
+# ── Dev / Code Quality ────────────────────────────────────────────────────────
+ruff>=0.4.0                 # Linting + formatting
+mypy>=1.10.0                # Type checking
